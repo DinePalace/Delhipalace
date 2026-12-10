@@ -1,0 +1,49 @@
+/* ==========================================================================
+   DELHI PALACE: Christmas & New Year 25% OFF promo (10 Dec 2026 - 3 Jan 2027)
+   Pop-up + homepage/order section. Both are switched on and off by
+   /assets/js/dp-xmas.js, which stops them at 2027-01-04T05:00:00Z
+   (midnight 4 Jan, Toronto). While on, the old Buy 2 pop-up (data-dp-pop)
+   and old Buy 2 section (#bogo-offer) are hidden; they stay in the page code
+   and come back by themselves after the expiry.
+   ========================================================================== */
+html.dp-xmas-on [data-dp-pop],
+html.dp-xmas-on #bogo-offer{display:none!important;}
+
+/* ---------- pop-up (self-contained so it works on every page) ---------- */
+.dp-xpop{
+  position:fixed;inset:0;z-index:2100;display:flex;align-items:center;justify-content:center;
+  padding:clamp(14px,3vw,36px);
+  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;
+}
+.dp-xpop.is-open{opacity:1;visibility:visible;}
+.dp-xpop__backdrop{position:absolute;inset:0;background:rgba(20,10,8,.82);backdrop-filter:blur(3px);}
+.dp-xpop__dialog{
+  position:relative;max-width:min(430px,92vw);max-height:92vh;width:100%;
+  background:var(--choc-2,#2a1512);border:1px solid var(--line,rgba(177,117,0,.34));
+  border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  transform:translateY(14px) scale(.98);transition:transform .3s cubic-bezier(.22,.61,.36,1);
+}
+.dp-xpop.is-open .dp-xpop__dialog{transform:translateY(0) scale(1);}
+.dp-xpop__title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.dp-xpop__close{
+  position:absolute;top:-14px;right:-14px;z-index:2;width:38px;height:38px;
+  border-radius:50%;border:1px solid var(--gold,#edc775);
+  background:var(--choc,#231210);color:var(--gold,#edc775);
+  font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.dp-xpop__close:hover,.dp-xpop__close:focus-visible{background:var(--gold,#edc775);color:var(--choc,#231210);transform:scale(1.06);}
+.dp-xpop__imglink{display:block;border-radius:9px;overflow:hidden;min-height:0;flex:1;}
+.dp-xpop__imglink picture{display:block;height:100%;}
+.dp-xpop__img{display:block;width:100%;height:100%;max-height:calc(92vh - 40px);object-fit:contain;background:#120806;}
+body.dp-xpop-open{overflow:hidden;}
+
+/* ---------- section extras (layout comes from the .dp-bogo styles) ---------- */
+.dp-xmas__items{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px;}
+.dp-xmas__items li{padding:8px 16px;border:1px solid var(--line,rgba(177,117,0,.34));border-radius:999px;
+  background:rgba(237,199,117,.07);color:var(--cream,#fdf4df);font-size:.92rem;font-weight:500;}
+.dp-xmas__free{margin:0 0 6px;font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);color:var(--gold,#edc775);}
+.dp-xmas__dates{margin:0 0 18px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#edc775);font-weight:600;}
+.dp-xmas .dp-bogo__facts{margin-top:0;}
+@media (max-width:560px){.dp-xmas .btn-row .btn{flex:1 1 100%;justify-content:center;text-align:center;}}
