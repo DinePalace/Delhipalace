@@ -47,3 +47,13 @@ body.dp-xpop-open{overflow:hidden;}
 .dp-xmas__dates{margin:0 0 18px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#edc775);font-weight:600;}
 .dp-xmas .dp-bogo__facts{margin-top:0;}
 @media (max-width:560px){.dp-xmas .btn-row .btn{flex:1 1 100%;justify-content:center;text-align:center;}}
+
+/* Order page: the offer is the first block under .page-hero (holiday section
+   while the promo runs, #bogo-offer after 2027-01-04T05:00:00Z). The shared
+   .section pad is 58–108px and leaves a wide empty band under the 3px hem.
+   A shorter top pad, and no second border, sits the art just below that line.
+   The homepage offer is not a child of .page-hero + main, so this does not touch it. */
+.page-hero + main > .dp-bogo:first-child{
+  padding-top:clamp(36px,4vw,56px);
+  border-top:0;
+}
