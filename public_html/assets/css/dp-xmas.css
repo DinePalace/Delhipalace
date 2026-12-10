@@ -48,12 +48,15 @@ body.dp-xpop-open{overflow:hidden;}
 .dp-xmas .dp-bogo__facts{margin-top:0;}
 @media (max-width:560px){.dp-xmas .btn-row .btn{flex:1 1 100%;justify-content:center;text-align:center;}}
 
-/* Order page: the offer is the first block under .page-hero (holiday section
-   while the promo runs, #bogo-offer after 2027-01-04T05:00:00Z). The shared
-   .section pad is 58–108px and leaves a wide empty band under the 3px hem.
-   A shorter top pad, and no second border, sits the art just below that line.
-   The homepage offer is not a child of .page-hero + main, so this does not touch it. */
-.page-hero + main > .dp-bogo:first-child{
-  padding-top:clamp(36px,4vw,56px);
+/* Order page only: the offer is the first block under the nav, above .page-hero
+   (#holidayOffer while the promo runs, #bogo-offer after 2027-01-04T05:00:00Z).
+   The nav is sticky and the logo can hang a few pixels past the bar on small
+   screens, so the top pad keeps the art clear of it. .page-hero still pulls
+   up by --nav-h; that overlap stays inside the extra bottom pad.
+   The homepage offer is not a sibling of .page-hero, so this does not touch it. */
+#holidayOffer:has(~ .page-hero),
+#bogo-offer:has(~ .page-hero){
+  padding-top:clamp(48px,5vw,80px);
+  padding-bottom:calc(clamp(32px,4vw,56px) + var(--nav-h));
   border-top:0;
 }
